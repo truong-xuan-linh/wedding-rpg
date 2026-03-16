@@ -33,6 +33,7 @@ export default function MiniGame() {
   const [caughtEffects, setCaughtEffects] = useState<{ id: number; x: number; y: number }[]>([]);
 
   const gameAreaRef = useRef<HTMLDivElement>(null);
+  const basketDomRef = useRef<HTMLDivElement>(null);
   const animFrameRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number>(0);
   const flowerIdRef = useRef(0);
@@ -44,9 +45,16 @@ export default function MiniGame() {
   const missedRef = useRef(0);
   const effectIdRef = useRef(0);
 
-  // Keep refs in sync
+  // Keep ref in sync with gameState only
   useEffect(() => { gameStateRef.current = gameState; }, [gameState]);
-  useEffect(() => { basketXRef.current = basketX; }, [basketX]);
+
+  // Direct DOM move — no React re-render, no CSS transition lag
+  const moveBasket = useCallback((x: number) => {
+    basketXRef.current = x;
+    if (basketDomRef.current) {
+      basketDomRef.current.style.left = `${(x / GAME_WIDTH) * 100}%`;
+    }
+  }, []);
 
   const endGame = useCallback(() => {
     setGameState("gameover");
@@ -177,18 +185,10 @@ export default function MiniGame() {
 
     const moveLoop = () => {
       if (keysHeld.has("ArrowLeft") || keysHeld.has("a")) {
-        setBasketX((prev) => {
-          const next = Math.max(0, prev - SPEED);
-          basketXRef.current = next;
-          return next;
-        });
+        moveBasket(Math.max(0, basketXRef.current - SPEED));
       }
       if (keysHeld.has("ArrowRight") || keysHeld.has("d")) {
-        setBasketX((prev) => {
-          const next = Math.min(GAME_WIDTH - BASKET_WIDTH, prev + SPEED);
-          basketXRef.current = next;
-          return next;
-        });
+        moveBasket(Math.min(GAME_WIDTH - BASKET_WIDTH, basketXRef.current + SPEED));
       }
       moveFrame = requestAnimationFrame(moveLoop);
     };
@@ -213,7 +213,7 @@ export default function MiniGame() {
       window.removeEventListener("keyup", handleKeyUp);
       cancelAnimationFrame(moveFrame);
     };
-  }, [gameState]);
+  }, [gameState, moveBasket]);
 
   // Touch/mouse controls
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -221,9 +221,7 @@ export default function MiniGame() {
     const rect = gameAreaRef.current.getBoundingClientRect();
     const scaleX = GAME_WIDTH / rect.width;
     const relX = (e.clientX - rect.left) * scaleX - BASKET_WIDTH / 2;
-    const clamped = Math.max(0, Math.min(GAME_WIDTH - BASKET_WIDTH, relX));
-    setBasketX(clamped);
-    basketXRef.current = clamped;
+    moveBasket(Math.max(0, Math.min(GAME_WIDTH - BASKET_WIDTH, relX)));
   };
 
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -233,9 +231,7 @@ export default function MiniGame() {
     const rect = gameAreaRef.current.getBoundingClientRect();
     const scaleX = GAME_WIDTH / rect.width;
     const relX = (touch.clientX - rect.left) * scaleX - BASKET_WIDTH / 2;
-    const clamped = Math.max(0, Math.min(GAME_WIDTH - BASKET_WIDTH, relX));
-    setBasketX(clamped);
-    basketXRef.current = clamped;
+    moveBasket(Math.max(0, Math.min(GAME_WIDTH - BASKET_WIDTH, relX)));
   };
 
   // Cleanup on unmount
@@ -407,6 +403,7 @@ export default function MiniGame() {
               {/* Basket */}
               {gameState === "playing" && (
                 <div
+                  ref={basketDomRef}
                   style={{
                     position: "absolute",
                     left: `${(basketX / GAME_WIDTH) * 100}%`,
@@ -418,7 +415,6 @@ export default function MiniGame() {
                     justifyContent: "center",
                     fontSize: "clamp(20px, 5vw, 35px)",
                     filter: "drop-shadow(0 0 8px rgba(255,215,0,0.8))",
-                    transition: "left 0.05s linear",
                   }}
                   aria-hidden="true"
                 >

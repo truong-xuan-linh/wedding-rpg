@@ -2,10 +2,17 @@
 
 import { useSearchParams } from "next/navigation";
 import QuestTaskBanner from "@/components/QuestTaskBanner";
+import WeddingInvitationCard from "@/components/WeddingInvitationCard";
 
 export default function PageContent() {
   const searchParams = useSearchParams();
-  const guestName = searchParams.get("to") || undefined;
+  const rawGuest = searchParams.get("guest");
+  const guestName = rawGuest || "You";
 
-  return <QuestTaskBanner guestName={guestName} />;
+  return (
+    <>
+      <WeddingInvitationCard guestName={guestName} />
+      <QuestTaskBanner guestName={rawGuest || undefined} />
+    </>
+  );
 }

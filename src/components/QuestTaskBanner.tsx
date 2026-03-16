@@ -301,7 +301,7 @@ export default function QuestTaskBanner({ guestName }: QuestTaskBannerProps) {
               className="pixel-text"
               style={{ fontSize: "7px", color: "#aaa" }}
             >
-              💡 TIP: Thêm ?to=TênBạn vào URL để nhận quest cá nhân!
+              💡 TIP: Thêm ?guest=TênBạn vào URL để nhận quest cá nhân!
             </div>
           </div>
         )}

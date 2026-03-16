@@ -282,6 +282,19 @@ body {
   50% { transform: translateY(-5px) scaleY(1.02); }
 }
 
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
 @keyframes rain-down {
   0% { transform: translateY(-50px); opacity: 0; }
   10% { opacity: 1; }
