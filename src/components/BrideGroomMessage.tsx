@@ -13,11 +13,11 @@ function TypewriterText({
   color: string;
 }) {
   const [displayedText, setDisplayedText] = useState("");
-  const [started, setStarted] = useState(false);
+  const startedRef = useRef(false);
 
   useEffect(() => {
-    if (!isVisible || started) return;
-    setStarted(true);
+    if (!isVisible || startedRef.current) return;
+    startedRef.current = true;
 
     let i = 0;
     const interval = setInterval(() => {
@@ -30,12 +30,12 @@ function TypewriterText({
     }, 40);
 
     return () => clearInterval(interval);
-  }, [isVisible, text, started]);
+  }, [isVisible, text]);
 
   return (
     <span className="pixel-text" style={{ fontSize: "8px", color, lineHeight: "2.2" }}>
       {displayedText}
-      {started && displayedText.length < text.length && (
+      {startedRef.current && displayedText.length < text.length && (
         <span style={{ animation: "blink 0.5s step-end infinite" }}>▌</span>
       )}
     </span>

@@ -1,5 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
 @import "tailwindcss";
+
+@font-face {
+  font-family: 'VT323Scaled';
+  src: url('https://fonts.gstatic.com/s/vt323/v18/pxiKyp0ihIEF2hsY.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 200%;
+}
 
 :root {
   --pixel-gold: #FFD700;
@@ -28,7 +37,7 @@ html {
 body {
   background-color: var(--pixel-dark);
   color: var(--pixel-cream);
-  font-family: 'Press Start 2P', monospace, cursive;
+  font-family: 'Press Start 2P', 'VT323Scaled', monospace, cursive;
   overflow-x: hidden;
   line-height: 1.8;
 }
@@ -76,7 +85,7 @@ body {
 
 /* === PIXEL BUTTON === */
 .pixel-btn {
-  font-family: 'Press Start 2P', monospace;
+  font-family: 'Press Start 2P', 'VT323Scaled', monospace;
   background: var(--pixel-purple);
   color: var(--pixel-gold);
   border: 3px solid var(--pixel-gold);
@@ -149,12 +158,12 @@ body {
 
 /* === PIXEL TEXT === */
 .pixel-text {
-  font-family: 'Press Start 2P', monospace;
+  font-family: 'Press Start 2P', 'VT323Scaled', monospace;
   text-shadow: 2px 2px 0 #000;
 }
 
 .pixel-title {
-  font-family: 'Press Start 2P', monospace;
+  font-family: 'Press Start 2P', 'VT323Scaled', monospace;
   color: var(--pixel-gold);
   text-shadow: 3px 3px 0 #000, 0 0 20px rgba(255, 215, 0, 0.5);
   letter-spacing: 2px;
@@ -290,7 +299,7 @@ body {
 
 /* === SECTION TITLES === */
 .section-title {
-  font-family: 'Press Start 2P', monospace;
+  font-family: 'Press Start 2P', 'VT323Scaled', monospace;
   color: var(--pixel-gold);
   text-shadow: 3px 3px 0 #000, 0 0 20px rgba(255, 215, 0, 0.4);
   font-size: clamp(14px, 3vw, 22px);
@@ -377,7 +386,7 @@ body {
 
 /* === PIXEL INPUT === */
 .pixel-input {
-  font-family: 'Press Start 2P', monospace;
+  font-family: 'Press Start 2P', 'VT323Scaled', monospace;
   background: #0a0a1a;
   border: 2px solid var(--pixel-gold);
   color: var(--pixel-cream);
@@ -399,7 +408,7 @@ body {
 
 /* === PIXEL TEXTAREA === */
 .pixel-textarea {
-  font-family: 'Press Start 2P', monospace;
+  font-family: 'Press Start 2P', 'VT323Scaled', monospace;
   background: #0a0a1a;
   border: 2px solid var(--pixel-gold);
   color: var(--pixel-cream);
@@ -419,7 +428,7 @@ body {
 
 /* === PIXEL SELECT === */
 .pixel-select {
-  font-family: 'Press Start 2P', monospace;
+  font-family: 'Press Start 2P', 'VT323Scaled', monospace;
   background: #0a0a1a;
   border: 2px solid var(--pixel-gold);
   color: var(--pixel-cream);
