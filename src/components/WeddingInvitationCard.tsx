@@ -83,7 +83,7 @@ export default function WeddingInvitationCard({
                 letterSpacing: "2px",
               }}
             >
-              ✉ KÍNH GỬI
+              ✉ KÍNH MỜI
             </div>
             <div
               style={{
@@ -269,7 +269,7 @@ export default function WeddingInvitationCard({
                 lineHeight: "2.2",
               }}
             >
-              Kính gửi:{" "}
+              Kính mời:{" "}
               <span style={{ color: "#FFD700" }}>{guestName}</span>
             </div>
 
